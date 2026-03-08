@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏴‍☠️ Welcome Back!</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Patrick+Hand&family=Noto+Sans+JP:wght@400;700&family=Cinzel+Decorative:wght@700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #C62828;
+    --gold: #D4A017;
+    --gold-light: #FFD700;
+    --dark: #0a0a0a;
+    --dark2: #111111;
+    --dark3: #1a1a1a;
+    --dark4: #222222;
+    --white: #f0e6d3;
+    --silver: #aaa;
+  }
+
+  body {
+    font-family: 'Patrick Hand', 'Noto Sans JP', cursive;
+    background: var(--dark);
+    overflow-x: hidden;
+    min-height: 100vh;
+    color: var(--white);
+  }
+
+  /* ===== INTRO SCREEN ===== */
+  .intro-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100vh;
+    background: radial-gradient(ellipse at 50% 30%, #1a1a2e 0%, #0a0a0a 60%, #000 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    cursor: pointer;
+    transition: opacity 1s ease, transform 1s ease;
+  }
+
+  .intro-screen.hidden {
+    opacity: 0;
+    transform: scale(1.1);
+    pointer-events: none;
+  }
+
+  .intro-stars {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.4); }
+  }
+
+  .intro-moon {
+    width: 70px;
+    height: 70px;
+    background: radial-gradient(circle at 35% 35%, #FFF8DC, #D4A017);
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(212,160,23,0.4), 0 0 80px rgba(212,160,23,0.2);
+    margin-bottom: 50px;
+    animation: moonGlow 3s infinite alternate;
+    position: relative;
+    z-index: 2;
+  }
+
+  @keyframes moonGlow {
+    0% { box-shadow: 0 0 30px rgba(212,160,23,0.4), 0 0 80px rgba(212,160,23,0.2); }
+    100% { box-shadow: 0 0 50px rgba(212,160,23,0.6), 0 0 120px rgba(212,160,23,0.3); }
+  }
+
+  .intro-bottle {
+    font-size: 70px;
+    animation: bottleFloat 3s ease-in-out infinite;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 0 15px rgba(212,160,23,0.3));
+  }
+
+  @keyframes bottleFloat {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+  }
+
+  .intro-text {
+    color: var(--gold);
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 22px;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px rgba(212,160,23,0.4);
+    position: relative;
+    z-index: 2;
+  }
+
+  .intro-subtext {
+    color: rgba(255,255,255,0.35);
+    font-size: 13px;
+    margin-top: 20px;
+    animation: pulse 2s infinite;
+    position: relative;
+    z-index: 2;
+    letter-spacing: 3px;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+
+  .intro-ocean {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 120px;
+    overflow: hidden;
+  }
+
+  .intro-wave {
+    position: absolute;
+    bottom: 0;
+    width: 200%;
+    height: 50px;
+    border-radius: 100% 100% 0 0;
+    animation: introWave 5s ease-in-out infinite;
+  }
+
+  .intro-wave:nth-child(1) { background: rgba(212,160,23,0.06); }
+  .intro-wave:nth-child(2) { bottom: -8px; background: rgba(212,160,23,0.04); animation-delay: -1.5s; }
+
+  @keyframes introWave {
+    0%, 100% { transform: translateX(-5%); }
+    50% { transform: translateX(5%); }
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .main-content {
+    display: none;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+
+  .main-content.visible {
+    display: block;
+    opacity: 1;
+  }
+
+  /* ===== HERO SCENE ===== */
+  .hero-scene {
+    position: relative;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 20%, #1a1a2e 0%, #0d0d0d 50%, #000 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .hero-stars {
+    position: absolute;
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+  }
+
+  /* Pirate skull decoration */
+  .skull-deco {
+    font-size: 40px;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    filter: drop-shadow(0 0 10px rgba(212,160,23,0.4));
+    margin-bottom: 10px;
+  }
+
+  .skull-deco.animate { opacity: 1; transform: scale(1); }
+
+  /* Flag */
+  .pirate-flag {
+    font-size: 90px;
+    animation: flagWave 2.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(212,160,23,0.3));
+    opacity: 0;
+    transform: translateY(-40px);
+    transition: all 1s ease;
+  }
+
+  .pirate-flag.animate { opacity: 1; transform: translateY(0); }
+
+  @keyframes flagWave {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  /* Title */
+  .title-container {
+    text-align: center;
+    margin: 15px 0 25px;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .title-container.animate { opacity: 1; transform: scale(1); }
+
+  .main-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(32px, 8vw, 68px);
+    color: var(--gold-light);
+    text-shadow: 3px 3px 0 #000, 0 0 20px rgba(212,160,23,0.4);
+    letter-spacing: 4px;
+    line-height: 1.15;
+  }
+
+  .name-highlight {
+    color: var(--red);
+    text-shadow: 3px 3px 0 #000, 0 0 30px rgba(198,40,40,0.4);
+    display: block;
+    font-size: 1.2em;
+  }
+
+  .sub-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(16px, 3.5vw, 28px);
+    color: var(--silver);
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    letter-spacing: 2px;
+    margin-top: 8px;
+  }
+
+  .jp-text {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: clamp(14px, 3vw, 20px);
+    color: var(--gold);
+    text-shadow: 0 0 10px rgba(212,160,23,0.3);
+    margin-top: 10px;
+    font-weight: 700;
+  }
+
+  /* Ship */
+  .ship-container {
+    position: relative;
+    margin: 15px 0;
+    opacity: 0;
+    transform: translateX(-100vw);
+    transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .ship-container.animate { opacity: 1; transform: translateX(0); }
+
+  .ship {
+    font-size: 70px;
+    animation: shipRock 3.5s ease-in-out infinite;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+  }
+
+  @keyframes shipRock {
+    0%, 100% { transform: rotate(-3deg) translateY(0); }
+    50% { transform: rotate(3deg) translateY(-8px); }
+  }
+
+  /* Waves */
+  .waves-bottom {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+  }
+
+  .wave-b {
+    position: absolute;
+    bottom: 0;
+    width: 200%;
+    height: 40px;
+    border-radius: 100% 100% 0 0;
+  }
+
+  .wave-b:nth-child(1) { background: rgba(212,160,23,0.08); animation: wv1 6s linear infinite; }
+  .wave-b:nth-child(2) { background: rgba(212,160,23,0.05); bottom: 8px; animation: wv2 8s linear infinite; }
+  .wave-b:nth-child(3) { background: rgba(255,255,255,0.03); bottom: 16px; animation: wv3 10s linear infinite; }
+
+  @keyframes wv1 { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes wv2 { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+  @keyframes wv3 { 0% { transform: translateX(-25%); } 100% { transform: translateX(-75%); } }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(212,160,23,0.4);
+    font-size: 12px;
+    animation: scrollBounce 2s infinite;
+    letter-spacing: 2px;
+    z-index: 5;
+  }
+
+  .scroll-hint::after {
+    content: '⬇';
+    display: block;
+    text-align: center;
+    margin-top: 5px;
+  }
+
+  @keyframes scrollBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ===== CARDS SECTION ===== */
+  .cards-section {
+    background: linear-gradient(180deg, #000 0%, #0d0d0d 50%, #111 100%);
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .particles {
+    position: absolute;
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+    pointer-events: none;
+  }
+
+  .particle {
+    position: absolute;
+    bottom: -10px;
+    width: 2px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: particleUp linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes particleUp {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+  }
+
+  .card {
+    max-width: 480px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 16px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card.visible { opacity: 1; transform: translateY(0); }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border-radius: 16px;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--gold), transparent, var(--gold));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.3;
+  }
+
+  .card-1 {
+    background: linear-gradient(135deg, #1a0000, #2a0a0a);
+    border: 1px solid rgba(198,40,40,0.3);
+    box-shadow: 0 0 30px rgba(198,40,40,0.1), inset 0 0 30px rgba(198,40,40,0.05);
+  }
+
+  .card-2 {
+    background: linear-gradient(135deg, #0a0a1a, #0d1525);
+    border: 1px solid rgba(212,160,23,0.2);
+    box-shadow: 0 0 30px rgba(212,160,23,0.1), inset 0 0 30px rgba(212,160,23,0.03);
+  }
+
+  .card-3 {
+    background: linear-gradient(135deg, #1a1a00, #1f1a0a);
+    border: 1px solid rgba(212,160,23,0.3);
+    box-shadow: 0 0 30px rgba(212,160,23,0.1), inset 0 0 30px rgba(212,160,23,0.05);
+  }
+
+  .card-4 {
+    background: linear-gradient(135deg, #0a1a0a, #0d200d);
+    border: 1px solid rgba(76,175,80,0.2);
+    box-shadow: 0 0 30px rgba(76,175,80,0.1), inset 0 0 30px rgba(76,175,80,0.03);
+  }
+
+  .card-emoji {
+    font-size: 45px;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .card-message {
+    font-size: 19px;
+    color: var(--white);
+    text-align: center;
+    line-height: 1.9;
+  }
+
+  .card-message .highlight {
+    color: var(--gold);
+    font-weight: bold;
+  }
+
+  .card-message .red { color: var(--red); font-weight: bold; }
+
+  .card-message .jp {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    display: block;
+    margin-top: 10px;
+    color: var(--silver);
+  }
+
+  /* ===== TREASURE ===== */
+  .treasure-section {
+    background: radial-gradient(ellipse at 50% 50%, #1a1a2e 0%, #0a0a0a 60%, #000 100%);
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .treasure-chest {
+    font-size: 90px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    animation: chestGlow 2s infinite alternate;
+    filter: drop-shadow(0 0 25px rgba(212,160,23,0.4));
+  }
+
+  .treasure-chest:hover { transform: scale(1.1) rotate(3deg); }
+
+  @keyframes chestGlow {
+    0% { filter: drop-shadow(0 0 20px rgba(212,160,23,0.3)); }
+    100% { filter: drop-shadow(0 0 40px rgba(212,160,23,0.6)); }
+  }
+
+  .treasure-label {
+    color: var(--gold);
+    font-family: 'Bangers', cursive;
+    font-size: 22px;
+    margin-top: 20px;
+    letter-spacing: 3px;
+    animation: pulse 2s infinite;
+    text-shadow: 0 0 10px rgba(212,160,23,0.3);
+  }
+
+  .treasure-open {
+    display: none;
+    text-align: center;
+    max-width: 480px;
+    animation: treasureReveal 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .treasure-open.show { display: block; }
+
+  @keyframes treasureReveal {
+    0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .treasure-message {
+    background: linear-gradient(135deg, #0d0d1a, #1a0a2e);
+    border: 1px solid rgba(212,160,23,0.3);
+    border-radius: 20px;
+    padding: 40px 28px;
+    color: var(--white);
+    font-size: 20px;
+    line-height: 2;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(212,160,23,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .treasure-message::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: conic-gradient(transparent, rgba(212,160,23,0.08), transparent, rgba(212,160,23,0.04), transparent);
+    animation: sparkleRotate 8s linear infinite;
+  }
+
+  @keyframes sparkleRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .treasure-message p { position: relative; z-index: 1; }
+
+  .golden {
+    color: var(--gold-light);
+    font-family: 'Bangers', cursive;
+    font-size: 26px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px rgba(212,160,23,0.4);
+  }
+
+  /* ===== CONFETTI ===== */
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    display: none;
+  }
+
+  .confetti {
+    position: absolute;
+    top: -20px;
+    animation: confettiFall linear forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ===== FINAL ===== */
+  .final-section {
+    background: linear-gradient(180deg, #000, #0a0a0a);
+    padding: 60px 20px 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 30px;
+  }
+
+  .final-emoji {
+    font-size: 50px;
+    margin-bottom: 20px;
+  }
+
+  .final-text {
+    color: var(--white);
+    font-size: 19px;
+    line-height: 2;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .final-text .big {
+    font-family: 'Bangers', cursive;
+    font-size: 30px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    display: block;
+    margin: 15px 0;
+    text-shadow: 0 0 15px rgba(212,160,23,0.3);
+  }
+
+  .final-heart {
+    display: inline-block;
+    color: var(--gold);
+    animation: heartBeat 1s infinite;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.2); }
+  }
+
+  .from-text {
+    font-size: 14px;
+    color: rgba(212,160,23,0.4);
+    margin-top: 30px;
+    letter-spacing: 2px;
+  }
+
+  /* Float decorations */
+  .float-item {
+    position: absolute;
+    animation: floatSlow 25s linear infinite;
+    opacity: 0.06;
+    font-size: 25px;
+    pointer-events: none;
+  }
+
+  @keyframes floatSlow {
+    0% { transform: translate(0,0) rotate(0deg); }
+    25% { transform: translate(60px,-30px) rotate(90deg); }
+    50% { transform: translate(-30px,-60px) rotate(180deg); }
+    75% { transform: translate(40px,30px) rotate(270deg); }
+    100% { transform: translate(0,0) rotate(360deg); }
+  }
+
+  /* Rain effect */
+  .rain-drop {
+    position: absolute;
+    width: 1px;
+    background: linear-gradient(transparent, rgba(212,160,23,0.2));
+    animation: rainFall linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes rainFall {
+    0% { transform: translateY(-100px); opacity: 0; }
+    10% { opacity: 0.5; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .main-title { font-size: 32px; }
+    .sub-title { font-size: 16px; }
+    .card { padding: 22px 18px; margin: 25px 15px; }
+    .card-message { font-size: 17px; }
+    .ship { font-size: 55px; }
+    .pirate-flag { font-size: 65px; }
+    .treasure-chest { font-size: 70px; }
+    .treasure-message { font-size: 17px; padding: 28px 20px; }
+    .golden { font-size: 22px; }
+    .intro-text { font-size: 18px; letter-spacing: 3px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div class="intro-screen" id="introScreen" onclick="openBottle()">
+  <div class="intro-stars" id="introStars"></div>
+  <div class="intro-moon"></div>
+  <div class="intro-bottle">🍶</div>
+  <div class="intro-text">A MESSAGE IN A BOTTLE</div>
+  <div class="intro-subtext">tap to open ✨</div>
+  <div class="intro-ocean">
+    <div class="intro-wave"></div>
+    <div class="intro-wave"></div>
+  </div>
+</div>
+
+<!-- CONFETTI -->
+<div class="confetti-container" id="confetti"></div>
+
+<!-- MAIN -->
+<div class="main-content" id="mainContent">
+
+  <!-- HERO -->
+  <section class="hero-scene">
+    <div class="hero-stars" id="heroStars"></div>
+
+    <div class="skull-deco" id="skull">☠️</div>
+    <div class="pirate-flag" id="flag">🏴‍☠️</div>
+
+    <div class="title-container" id="titleBox">
+      <div class="main-title">
+        WELCOME BACK<br>
+        <span class="name-highlight">RYUHEI!</span>
+      </div>
+      <div class="sub-title">⚓ The Sea Was Long, But You Made It ⚓</div>
+      <div class="jp-text">おかえり！おつかれさま！🌊</div>
+    </div>
+
+    <div class="ship-container" id="ship">
+      <div class="ship">🚢</div>
+    </div>
+
+    <div class="scroll-hint">scroll down</div>
+
+    <div class="waves-bottom">
+      <div class="wave-b"></div>
+      <div class="wave-b"></div>
+      <div class="wave-b"></div>
+    </div>
+  </section>
+
+  <!-- CARDS -->
+  <section class="cards-section">
+    <div class="particles" id="particles"></div>
+
+    <div class="card card-1" id="card1">
+      <div class="card-emoji">🏴‍☠️⚔️</div>
+      <div class="card-message">
+        You survived the waves,<br>
+        the wind, and <span class="highlight">zero signal!</span><br>
+        You're tougher than you think 💪<br>
+        <span class="jp">海の上、おつかれさまでした！</span>
+      </div>
+    </div>
+
+    <div class="card card-2" id="card2">
+      <div class="card-emoji">🌧️🌂</div>
+      <div class="card-message">
+        While you were at sea,<br>
+        it's been <span class="highlight">raining a lot</span> on shore 🌧️<br>
+        Hope you're doing well out there!<br>
+        <span class="jp">こっちは雨ばかりだよ ☔</span>
+      </div>
+    </div>
+
+    <div class="card card-3" id="card3">
+      <div class="card-emoji">💪🔥</div>
+      <div class="card-message">
+        You <span class="highlight">worked so hard.</span><br>
+        I'm really proud of you!<br>
+        <span class="jp">がんばったね！すごいよ！✨</span>
+      </div>
+    </div>
+
+    <div class="card card-4" id="card4">
+      <div class="card-emoji">🍜😌</div>
+      <div class="card-message">
+        Now it's time to<br>
+        eat good food, rest well,<br>
+        and <span class="highlight">recharge!</span><br>
+        <span class="jp">ゆっくり休んでね 🍕</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TREASURE -->
+  <section class="treasure-section">
+    <div class="hero-stars" id="treasureStars"></div>
+
+    <div id="chestClosed">
+      <div class="treasure-chest" id="chest" onclick="openTreasure()">🎁</div>
+      <div class="treasure-label">TAP THE TREASURE 🗝️</div>
+    </div>
+
+    <div class="treasure-open" id="treasureOpen">
+      <div class="treasure-message">
+        <p>
+          <span class="golden">⚓ FOR YOU ⚓</span><br><br>
+          You crossed the ocean 🌊<br>
+          You chased the horizon 🌅<br>
+          You never gave up ⚔️<br><br>
+          Now the shore is here.<br>
+          <span class="golden">Welcome home, Ryuhei.</span><br><br>
+          <span style="font-family:'Noto Sans JP',sans-serif; font-size:15px; color:var(--silver);">
+            おかえりなさい 🏠<br>
+            海の上でも、陸の上でも、<br>
+            同じ空の下にいたよ 🌙
+          </span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final-section">
+    <div class="float-item" style="top:10%;left:10%">⚓</div>
+    <div class="float-item" style="top:30%;right:12%;animation-delay:-7s">☠️</div>
+    <div class="float-item" style="top:60%;left:15%;animation-delay:-12s">🌊</div>
+    <div class="float-item" style="top:80%;right:10%;animation-delay:-18s">⭐</div>
+
+    <div class="final-divider"></div>
+    <div class="final-emoji">🌙</div>
+    <div class="final-text">
+      Rest well tonight, Ryuhei.<br>
+      The adventure continues tomorrow.<br>
+      <span class="big">おつかれさま！</span>
+      You did great. <span class="final-heart">👍</span>
+      <div class="from-text">— from someone on the shore 🏖️ —</div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  function makeStars(container, count) {
+    const el = document.getElementById(container);
+    for(let i = 0; i < count; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const sz = Math.random() * 2.5 + 0.8;
+      s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${Math.random()*2+1.5}s;`;
+      el.appendChild(s);
+    }
+  }
+
+  makeStars('introStars', 60);
+  makeStars('heroStars', 50);
+  makeStars('treasureStars', 40);
+
+  // Particles
+  const pCont = document.getElementById('particles');
+  for(let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `left:${Math.random()*100}%;animation-duration:${Math.random()*8+6}s;animation-delay:${Math.random()*6}s;`;
+    pCont.appendChild(p);
+  }
+
+  // Rain for card-2 area
+  const cardsSection = document.querySelector('.cards-section');
+  for(let i = 0; i < 40; i++) {
+    const drop = document.createElement('div');
+    drop.className = 'rain-drop';
+    const h = Math.random() * 20 + 10;
+    drop.style.cssText = `left:${Math.random()*100}%;height:${h}px;animation-duration:${Math.random()*1.5+1}s;animation-delay:${Math.random()*3}s;`;
+    cardsSection.appendChild(drop);
+  }
+
+  function openBottle() {
+    document.getElementById('introScreen').classList.add('hidden');
+    const main = document.getElementById('mainContent');
+    main.style.display = 'block';
+    setTimeout(() => { main.classList.add('visible'); startAnimations(); }, 100);
+  }
+
+  function startAnimations() {
+    setTimeout(() => document.getElementById('skull').classList.add('animate'), 200);
+    setTimeout(() => document.getElementById('flag').classList.add('animate'), 500);
+    setTimeout(() => document.getElementById('titleBox').classList.add('animate'), 900);
+    setTimeout(() => document.getElementById('ship').classList.add('animate'), 1300);
+    launchConfetti();
+  }
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.25 });
+
+  document.querySelectorAll('.card').forEach(c => obs.observe(c));
+
+  function openTreasure() {
+    document.getElementById('chestClosed').style.display = 'none';
+    document.getElementById('treasureOpen').classList.add('show');
+    launchConfetti();
+  }
+
+  function launchConfetti() {
+    const c = document.getElementById('confetti');
+    c.style.display = 'block';
+    const colors = ['#C62828','#D4A017','#FFD700','#8B0000','#B8860B','#fff'];
+    for(let i = 0; i < 50; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti';
+      const col = colors[Math.floor(Math.random()*colors.length)];
+      const shapes = ['50%','2px'];
+      const shape = shapes[Math.floor(Math.random()*shapes.length)];
+      p.style.cssText = `left:${Math.random()*100}%;background:${col};border-radius:${shape};width:${Math.random()*8+5}px;height:${Math.random()*8+5}px;animation-duration:${Math.random()*2+2}s;animation-delay:${Math.random()*0.8}s;`;
+      c.appendChild(p);
+    }
+    setTimeout(() => { c.innerHTML = ''; c.style.display = 'none'; }, 5000);
+  }
+</script>
+
+</body>
+</html>
